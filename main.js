@@ -303,7 +303,7 @@ function buildScroll() {
     .to(".sil-a", { xPercent: 8, duration: 2 }, 6.4)
     .to(".who", { opacity: 0, duration: 1 }, 8.2)
     // the ring descends over them
-    .fromTo(S, { y: 3.4 }, { y: 0.95, scale: 0.55, tilt: 0.3, spin: 2.2, glow: 0.6, duration: 2, ease: "power2.out", immediateRender: false }, 8.4)
+    .fromTo(S, { y: 3.4 }, { y: 1.2, scale: 0.5, tilt: 0.3, spin: 2.2, glow: 0.6, duration: 2, ease: "power2.out", immediateRender: false }, 8.4)
     .fromTo(".question", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1 }, 9.4)
     .to(".sils", { opacity: 0, y: 60, duration: 1.5 }, 10.4)
     .to(".question", { opacity: 0, duration: 1 }, 11.4)
