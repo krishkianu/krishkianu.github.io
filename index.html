@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You're Invited</title>
+  <meta name="description" content="Something beautiful is about to begin. Scroll to find out who's getting engaged.">
+  <meta property="og:title" content="You're Invited ✨">
+  <meta property="og:description" content="Scroll to find out who's getting engaged.">
+  <meta name="theme-color" content="#120c0e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" /></svg>
+  </div>
+
+  <!-- fixed 3D ring + gold dust -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. Intro -->
+    <section class="scene intro" id="intro">
+      <div class="stage">
+        <p class="eyebrow intro-eyebrow">You're invited</p>
+        <h1 class="intro-title">
+          <span class="w">Something</span> <span class="w">beautiful</span><br>
+          <span class="w">is</span> <span class="w">about</span> <span class="w">to</span> <span class="w em">begin…</span>
+        </h1>
+        <div class="scroll-hint">
+          <span>Scroll</span>
+          <i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The ring -->
+    <section class="scene ring-scene" id="ring">
+      <div class="stage">
+        <div class="ring-lines">
+          <p class="rl rl1">Two hearts.</p>
+          <p class="rl rl2">One promise.</p>
+          <p class="rl rl3">A lifetime of <em>forever.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Clues + fly through the ring -->
+    <section class="scene story" id="story">
+      <div class="stage">
+        <p class="eyebrow story-eyebrow">Can you guess?</p>
+        <div class="clue clue-k"><span>He</span> found his<br>forever person…</div>
+        <div class="clue clue-a"><span>She</span> found her<br>happily ever after…</div>
+        <div class="who">Who could they be?</div>
+        <div class="question">…and so, a question<br>was <em>asked.</em></div>
+        <div class="sils">
+          <img class="sil sil-k" src="assets/krishna-cut.webp" alt="" draggable="false">
+          <img class="sil sil-a" src="assets/anushka-cut.webp" alt="" draggable="false">
+        </div>
+        <div class="flash"></div>
+      </div>
+    </section>
+
+    <!-- 4. The reveal -->
+    <section class="scene reveal" id="reveal">
+      <div class="stage">
+        <div class="petals" aria-hidden="true"></div>
+        <div class="halo"></div>
+        <div class="duo">
+          <img class="toon" src="assets/couple-toon.webp" alt="Illustration of Krishna and Anushka" draggable="false">
+          <span class="heart">❤</span>
+        </div>
+        <div class="names">
+          <p class="eyebrow reveal-eyebrow">Together with their families</p>
+          <h2 class="nm nm-k">Krishna</h2>
+          <span class="amp">&amp;</span>
+          <h2 class="nm nm-a">Anushka</h2>
+          <p class="tag">invite you to celebrate<br>their <em>engagement</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Moments -->
+    <section class="moments" id="moments">
+      <p class="eyebrow">Meet the couple</p>
+      <h3 class="sec-title">Him &amp; <em>Her</em></h3>
+      <div class="cards">
+        <figure class="card c1"><img src="assets/toon-groom.webp" alt="Illustrated portrait of Krishna" loading="lazy"><figcaption>the groom-to-be</figcaption></figure>
+        <figure class="card c2"><img src="assets/toon-bride.webp" alt="Illustrated portrait of Anushka" loading="lazy"><figcaption>the bride-to-be</figcaption></figure>
+        <figure class="card c3"><img src="assets/couple-toon.webp" alt="Illustration of Krishna and Anushka together" loading="lazy"><figcaption>better together</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 6. Date reveal -->
+    <section class="scene date-scene" id="date">
+      <div class="stage">
+        <p class="eyebrow date-eyebrow">Now, the most important part</p>
+        <h3 class="save">Save the <em>Date</em></h3>
+        <div class="cal">
+          <div class="cal-top"><span>January</span><span>2027</span></div>
+          <div class="cal-day">04</div>
+          <div class="cal-dow">Monday</div>
+        </div>
+        <p class="time"><span class="time-num">12:00 PM</span> onwards</p>
+      </div>
+    </section>
+
+    <!-- 7. Countdown + details -->
+    <section class="details" id="details">
+      <p class="eyebrow">Counting down to forever</p>
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <div class="cd"><b data-u="d">00</b><span>Days</span></div>
+        <div class="cd"><b data-u="h">00</b><span>Hours</span></div>
+        <div class="cd"><b data-u="m">00</b><span>Minutes</span></div>
+        <div class="cd"><b data-u="s">00</b><span>Seconds</span></div>
+      </div>
+      <p class="cd-done" hidden>Today's the day! 💍</p>
+
+      <div class="actions">
+        <button class="btn btn-gold" id="icsBtn" type="button">Add to calendar</button>
+        <a class="btn" id="gcalBtn" target="_blank" rel="noopener">Google Calendar</a>
+      </div>
+
+      <footer class="foot">
+        <p class="foot-line">We can't wait to celebrate with you</p>
+        <p class="foot-names">Krishna <span>&amp;</span> Anushka</p>
+        <p class="foot-hosts" id="hosts"></p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
