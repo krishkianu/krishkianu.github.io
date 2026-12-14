@@ -26,33 +26,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
    ========================================================= */
 const f1 = (n) => +n.toFixed(1);
 
-// lotus-petal fan above the gate
-function lotusFan(svg) {
-  const cx = 200, cy = 300;
-  let out = "";
-  for (let ring = 11; ring >= 0; ring--) {
-    const r = 44 + ring * 28;
-    const n = Math.max(5, Math.round((Math.PI * r) / 26));
-    const len = 36, wid = ((Math.PI * r) / n) * 0.62;
-    const t = ring / 11;
-    const fill = `hsl(${12 - t * 4} ${68 + t * 10}% ${86 - t * 9}%)`;
-    for (let i = 0; i < n; i++) {
-      const a = Math.PI + ((i + 0.5) / n) * Math.PI;
-      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
-      const deg = (a * 180) / Math.PI + 90;
-      out += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(deg)})">` +
-        `<path d="M0 ${-len * 0.12}C${f1(wid)} ${-len * 0.1} ${f1(wid * 0.62)} ${-len} 0 ${-len * 1.12}C${f1(-wid * 0.62)} ${-len} ${f1(-wid)} ${-len * 0.1} 0 ${-len * 0.12}Z" fill="${fill}" stroke="#c97a68" stroke-width="1.1"/>` +
-        `<path d="M0 ${-len * 0.3}V${-len * 0.85}" stroke="#e0907c" stroke-width=".7"/></g>`;
-    }
-  }
-  out += `<circle cx="200" cy="300" r="40" fill="#9cc2ad" stroke="#f7eddc" stroke-width="4"/>`;
-  for (let i = 0; i < 8; i++) {
-    out += `<ellipse cx="200" cy="284" rx="4" ry="11" fill="#e0b860" transform="rotate(${-90 + i * 22.5 + 11} 200 300)"/>`;
-  }
-  out += `<circle cx="200" cy="300" r="9" fill="#f3dc9a" stroke="#a77b3a" stroke-width="1.5"/>`;
-  svg.innerHTML = out;
-}
-
 let uid = 0;
 
 // cream scalloped arch across the top of a section, with hanging jasmine
@@ -164,7 +137,7 @@ function urn(seed) {
 }
 
 function drawScenery() {
-  lotusFan($("#lotus"));
+  Gate.draw();
   $$(".arch-top").forEach((el) => (el.innerHTML = archTop()));
   $(".terrace-day").innerHTML = terrace(false);
   $(".terrace-night").innerHTML = terrace(true);
@@ -276,6 +249,7 @@ function openGate() {
   }
 
   const stage = $("#gateStage");
+  stage.dataset.opening = "1";
   const door = $(".doorway").getBoundingClientRect();
   const sr = stage.getBoundingClientRect();
   const ox = door.left + door.width / 2 - sr.left;

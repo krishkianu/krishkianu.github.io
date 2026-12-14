@@ -18,25 +18,14 @@
   <!-- 1. The palace gate (overlay until opened) -->
   <div class="gate" id="gate">
     <div class="gate-stage" id="gateStage">
-      <div class="wall">
-        <svg class="lotus" id="lotus" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-        <div class="cornice"><i></i></div>
-        <div class="pilaster pl"></div>
-        <div class="pilaster pr"></div>
-      </div>
-      <div class="floor"></div>
-      <div class="portal">
-        <div class="portal-frame"></div>
-        <div class="doorway">
-          <div class="beyond"><div class="sun"></div></div>
-          <div class="leaf leaf-l"><b></b><b></b><b></b><b></b><b></b><span class="knock"></span></div>
-          <div class="leaf leaf-r"><b></b><b></b><b></b><b></b><b></b><span class="knock"></span></div>
+      <svg class="facade" id="facade" viewBox="0 0 400 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <div class="doorway" id="doorway">
+        <div class="beyond"><div class="sun"></div></div>
+        <div class="leaf leaf-l"></div>
+        <div class="leaf leaf-r"></div>
+        <div class="gate-ui">
+          <button class="open-btn" id="openBtn" type="button"><small>You are invited</small>Tap to open</button>
         </div>
-        <span class="lamp" aria-hidden="true"></span>
-      </div>
-      <div class="gate-ui">
-        <p class="gate-eyebrow">You are cordially invited</p>
-        <button class="open-btn" id="openBtn" type="button">Tap to open</button>
       </div>
       <div class="whiteout"></div>
     </div>
@@ -128,6 +117,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="gate.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
